@@ -982,4 +982,358 @@ opacity:.15;
 z-index:1;
 
 }
+/*==================================
+PLACEMENT COMMAND CENTER
+==================================*/
 
+.command-center{
+    width:1200px;
+    max-width:90%;
+    margin:120px auto;
+}
+
+.command-heading{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.command-tag{
+    color:#1dd1a1;
+    font-size:14px;
+    letter-spacing:3px;
+    font-weight:600;
+}
+
+.command-heading h2{
+    color:#fff;
+    font-size:54px;
+    line-height:1.2;
+    margin:18px 0;
+}
+
+.command-heading p{
+    color:#a5adbb;
+    max-width:720px;
+    margin:auto;
+    line-height:1.8;
+    font-size:18px;
+}
+
+/*======================*/
+
+.command-wrapper{
+
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+    align-items:start;
+
+}
+
+/*======================*/
+
+.dashboard-panel{
+
+    background:#182131;
+    border-radius:24px;
+    padding:35px;
+    border:1px solid rgba(255,255,255,.05);
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+
+}
+
+.dashboard-top{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+
+}
+
+.dashboard-top h3{
+
+    color:#fff;
+    font-size:30px;
+
+}
+
+.status{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    color:#1dd1a1;
+    font-weight:600;
+
+}
+
+.status-dot{
+
+    width:10px;
+    height:10px;
+
+    background:#1dd1a1;
+
+    border-radius:50%;
+
+    animation:blink 1.2s infinite;
+
+}
+
+@keyframes blink{
+
+50%{
+
+opacity:.3;
+
+}
+
+}
+
+/*======================*/
+
+.progress-box{
+
+    margin-bottom:28px;
+
+}
+
+.progress-title{
+
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:12px;
+
+    color:#fff;
+    font-weight:600;
+
+}
+
+.progress-bar{
+
+    height:12px;
+    border-radius:40px;
+    background:#30384c;
+    overflow:hidden;
+
+}
+
+.study-progress{
+
+    width:82%;
+    height:100%;
+    background:#1dd1a1;
+
+}
+
+.coding-progress{
+
+    width:64%;
+    height:100%;
+    background:#ffb020;
+
+}
+
+.company-progress{
+
+    width:38%;
+    height:100%;
+    background:#4b7cff;
+
+}
+
+.progress-box small{
+
+    display:block;
+    margin-top:10px;
+    color:#8f98aa;
+
+}
+
+/*======================*/
+
+.mini-stats{
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:40px;
+
+}
+
+.mini-card{
+
+    background:#212b3d;
+    border-radius:18px;
+    padding:20px;
+    text-align:center;
+
+}
+
+.mini-card h4{
+
+    color:#fff;
+    font-size:28px;
+
+}
+
+.mini-card span{
+
+    color:#98a3b7;
+    font-size:14px;
+
+}
+
+/*======================*/
+
+.side-panel{
+
+display:flex;
+flex-direction:column;
+gap:25px;
+
+}
+
+.mission-card,
+.resume-card{
+    min-height:210px;
+}
+.streak-card{
+
+background:#182131;
+border-radius:24px;
+padding:28px;
+border:1px solid rgba(255,255,255,.05);
+
+}
+
+.mission-card h3,
+.resume-card h3{
+
+color:#fff;
+margin-bottom:20px;
+
+}
+
+.mission-card ul{
+
+list-style:none;
+
+}
+
+.mission-card li{
+
+margin:14px 0;
+color:#d8dde7;
+
+}
+
+.resume-card h1{
+
+font-size:60px;
+color:#1dd1a1;
+margin:10px 0;
+
+}
+
+.resume-card p{
+
+color:#fff;
+font-weight:600;
+
+}
+
+.resume-card small{
+
+color:#97a2b4;
+
+}
+
+.streak-card-new{
+    background:linear-gradient(135deg,#22d3a6,#1fb57d);
+    border-radius:22px;
+    padding:38px 30px;
+    text-align:center;
+    width:100%;
+    min-height:210px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.streak-card-new h1{
+    font-size:72px;
+    color:#fff;
+    margin-bottom:8px;
+}
+
+.streak-card-new h4{
+    color:#fff;
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.streak-card-new p{
+    color:#eafcf7;
+    font-size:17px;
+}
+.streak-card h1{
+
+font-size:70px;
+color:#fff;
+
+}
+
+.streak-card h4{
+
+color:#fff;
+margin:8px 0;
+
+}
+
+.streak-card p{
+
+color:#eefef8;
+
+}
+
+/*======================*/
+
+.dashboard-panel:hover,
+.mission-card:hover,
+.resume-card:hover{
+
+transform:translateY(-6px);
+transition:.35s;
+
+}
+
+/*======================*/
+
+@media(max-width:992px){
+
+.command-wrapper{
+
+grid-template-columns:1fr;
+
+}
+
+.command-heading h2{
+
+font-size:40px;
+
+}
+
+.mini-stats{
+
+grid-template-columns:1fr;
+
+}
+
+}

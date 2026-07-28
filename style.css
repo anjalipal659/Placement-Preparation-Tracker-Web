@@ -1197,16 +1197,24 @@ gap:25px;
 }
 
 .mission-card,
-.resume-card{
-    min-height:210px;
+.resume-card,
+.streak-card-new{
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
 }
-.streak-card{
-
-background:#182131;
-border-radius:24px;
-padding:28px;
-border:1px solid rgba(255,255,255,.05);
-
+.mission-card,
+.resume-card{
+    min-height:250px;
+    background:#182131;
+    border-radius:24px;
+    padding:30px;
+    border:1px solid rgba(255,255,255,.05);
+    box-shadow:0 20px 40px rgba(0,0,0,.20);
 }
 
 .mission-card h3,
@@ -1231,13 +1239,10 @@ color:#d8dde7;
 }
 
 .resume-card h1{
-
-font-size:60px;
-color:#1dd1a1;
-margin:10px 0;
-
+    font-size:78px;
+    margin:15px 0;
+    line-height:1;
 }
-
 .resume-card p{
 
 color:#fff;
@@ -1326,7 +1331,25 @@ grid-template-columns:1fr;
 
 .command-heading h2{
 
-font-size:40px;
+    color:#fff;
+    font-size:58px;
+    font-weight:800;
+    line-height:1.1;
+    letter-spacing:-1px;
+    margin:18px 0;
+    max-width:900px;
+    margin-left:auto;
+    margin-right:auto;
+
+}
+
+.command-heading p{
+
+    color:#9aa5b5;
+    max-width:760px;
+    margin:auto;
+    line-height:1.9;
+    font-size:19px;
 
 }
 
@@ -1336,4 +1359,45 @@ grid-template-columns:1fr;
 
 }
 
+}
+
+/* ===========================
+CARD HOVER EFFECT
+=========================== */
+
+.dashboard-panel,
+.mission-card,
+.resume-card,
+.streak-card-new,
+.mini-card{
+    transition: all .35s ease;
+    cursor:pointer;
+}
+
+.dashboard-panel:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 45px rgba(34,211,166,.18);
+    border-color:rgba(34,211,166,.25);
+}
+
+.mission-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 45px rgba(255,176,32,.18);
+    border-color:rgba(255,176,32,.25);
+}
+
+.resume-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 45px rgba(75,124,255,.20);
+    border-color:rgba(75,124,255,.25);
+}
+
+.streak-card-new:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 25px 55px rgba(34,211,166,.35);
+}
+
+.mini-card:hover{
+    transform:translateY(-6px);
+    background:#273248;
 }

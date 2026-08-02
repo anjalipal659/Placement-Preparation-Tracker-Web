@@ -414,43 +414,30 @@ body{
 
 }
 
-.dashboard{
+.dashboard-panel{
+    overflow:hidden;
+    position:relative;
+}
 
-    width:500px;
-
-    animation:floating 4s ease-in-out infinite;
-
-    background:#18212F;
-
-    border-radius:24px;
-
-    padding:28px;
-
-    border:1px solid rgba(255,255,255,.08);
-
-    box-shadow:0 30px 60px rgba(0,0,0,.35);
-
+.dashboard-panel::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:5px;
+    height:100%;
+    background:#22d3a6;
+    transform:scaleY(0);
     transition:.4s;
-
-
 }
 
-.dashboard:hover{
-
-    transform:translateY(-10px);
-
+.dashboard-panel:hover::before{
+    transform:scaleY(1);
 }
 
-.dashboard-header{
-
-    display:flex;
-
-    gap:10px;
-
-    margin-bottom:30px;
-
+.dashboard-panel:hover h3{
+    color:#22d3a6;
 }
-
 .dot{
 
     width:12px;
@@ -502,32 +489,19 @@ body{
 
 }
 
-.progress-title{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    color:#D1D5DB;
-
-    margin-bottom:10px;
-
-    font-size:15px;
-
+.dashboard-panel .progress-title{
+display:flex;
+justify-content:space-between;
+margin-bottom:12px;
+color:#fff;
+font-weight:600;
 }
 
-.progress-bar{
-
-    width:100%;
-
-    height:10px;
-
-    background:#253042;
-
-    border-radius:50px;
-
-    overflow:hidden;
-
+.dashboard-panel .progress-bar{
+height:12px;
+border-radius:40px;
+background:#30384c;
+overflow:hidden;
 }
 
 .progress-fill{
@@ -567,38 +541,37 @@ body{
         STREAK CARD
 ======================================*/
 
-.streak-card{
-
-    margin-top:35px;
-
-    padding:25px;
-
-    border-radius:18px;
-
-    background:linear-gradient(135deg,#10B981,#059669);
-
-    text-align:center;
-
+.streak-card-new{
+    overflow:hidden;
+    position:relative;
 }
 
-.streak-number{
-
-    font-size:52px;
-
-    font-weight:700;
-
-    font-family:'Poppins',sans-serif;
-
+.streak-card-new::after{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:100%;
+    left:-200%;
+    top:0;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.25),
+        transparent
+    );
+    transition:.8s;
 }
 
-.streak-text{
+.streak-card-new:hover::after{
+    left:100%;
+}
 
-    margin-top:10px;
+.streak-card-new:hover h1{
+    transform:scale(1.15);
+}
 
-    letter-spacing:1px;
-
-    color:#ECFDF5;
-
+.streak-card-new h1{
+    transition:.35s;
 }
 
 
@@ -675,17 +648,6 @@ body{
         top:24px;
 
     }
-
-}
-.dashboard-top{
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-margin-bottom:30px;
 
 }
 
@@ -994,369 +956,303 @@ PLACEMENT COMMAND CENTER
 
 .command-heading{
     text-align:center;
-    margin-bottom:60px;
+    margin-bottom:70px;
 }
 
 .command-tag{
-    color:#1dd1a1;
+    color:#22d3a6;
     font-size:14px;
     letter-spacing:3px;
     font-weight:600;
 }
 
 .command-heading h2{
+    font-size:58px;
     color:#fff;
-    font-size:54px;
-    line-height:1.2;
     margin:18px 0;
+    line-height:1.15;
+    font-family:'Poppins',sans-serif;
+}
+
+.command-heading h2 span{
+    color:#22d3a6;
 }
 
 .command-heading p{
-    color:#a5adbb;
-    max-width:720px;
+    color:#9ca3af;
+    max-width:760px;
     margin:auto;
     line-height:1.8;
     font-size:18px;
 }
 
-/*======================*/
+/*========== GRID ==========*/
 
 .command-wrapper{
-
     display:grid;
     grid-template-columns:2fr 1fr;
     gap:30px;
     align-items:start;
-
 }
 
-/*======================*/
+/*========== LEFT PANEL ==========*/
 
 .dashboard-panel{
-
-    background:#182131;
+    background:#1b2435;
+    border:1px solid rgba(255,255,255,.06);
     border-radius:24px;
     padding:35px;
-    border:1px solid rgba(255,255,255,.05);
-    box-shadow:0 20px 45px rgba(0,0,0,.25);
+    transition:.35s;
+}
 
+.dashboard-panel:hover{
+    transform:translateY(-8px);
+    border-color:#22d3a6;
+    box-shadow:0 25px 50px rgba(34,211,166,.15);
 }
 
 .dashboard-top{
-
     display:flex;
     justify-content:space-between;
     align-items:center;
     margin-bottom:35px;
-
 }
 
 .dashboard-top h3{
-
+    font-size:32px;
     color:#fff;
-    font-size:30px;
+}
 
+.dashboard-top small{
+    color:#9ca3af;
 }
 
 .status{
-
     display:flex;
     align-items:center;
     gap:8px;
-
-    color:#1dd1a1;
+    color:#22d3a6;
     font-weight:600;
-
 }
 
 .status-dot{
-
     width:10px;
     height:10px;
-
-    background:#1dd1a1;
-
     border-radius:50%;
-
-    animation:blink 1.2s infinite;
-
+    background:#22d3a6;
+    animation:blink 1s infinite;
 }
 
 @keyframes blink{
-
-50%{
-
-opacity:.3;
-
+    50%{opacity:.3;}
 }
 
-}
-
-/*======================*/
+/*========== PROGRESS ==========*/
 
 .progress-box{
-
     margin-bottom:28px;
-
 }
 
 .progress-title{
-
     display:flex;
     justify-content:space-between;
-    margin-bottom:12px;
-
     color:#fff;
     font-weight:600;
-
+    margin-bottom:10px;
 }
 
 .progress-bar{
-
+    width:100%;
     height:12px;
-    border-radius:40px;
-    background:#30384c;
+    background:#313b52;
+    border-radius:30px;
     overflow:hidden;
+}
 
+.study-progress,
+.coding-progress,
+.company-progress{
+    height:100%;
+    border-radius:30px;
 }
 
 .study-progress{
-
     width:82%;
-    height:100%;
-    background:#1dd1a1;
-
+    background:#22d3a6;
 }
 
 .coding-progress{
-
     width:64%;
-    height:100%;
     background:#ffb020;
-
 }
 
 .company-progress{
-
     width:38%;
-    height:100%;
-    background:#4b7cff;
-
+    background:#4f7dff;
 }
 
 .progress-box small{
-
     display:block;
     margin-top:10px;
-    color:#8f98aa;
-
+    color:#9ca3af;
 }
 
-/*======================*/
+/*========== MINI STATS ==========*/
 
 .mini-stats{
-
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:18px;
-    margin-top:40px;
-
+    margin-top:35px;
 }
 
 .mini-card{
-
-    background:#212b3d;
+    background:#273248;
     border-radius:18px;
-    padding:20px;
+    padding:22px;
     text-align:center;
+    border:1px solid rgba(255,255,255,.05);
+    transition:.35s;
+}
 
+.mini-card:hover{
+    transform:translateY(-6px);
+    border-color:#22d3a6;
 }
 
 .mini-card h4{
-
+    font-size:32px;
     color:#fff;
-    font-size:28px;
-
 }
 
 .mini-card span{
-
-    color:#98a3b7;
-    font-size:14px;
-
+    color:#9ca3af;
 }
 
-/*======================*/
+/*========== RIGHT PANEL ==========*/
 
 .side-panel{
-
-display:flex;
-flex-direction:column;
-gap:25px;
-
+    display:flex;
+    flex-direction:column;
+    gap:25px;
 }
+
+/*========== COMMON CARD ==========*/
 
 .mission-card,
 .resume-card,
 .streak-card-new{
-
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-
-}
-.mission-card,
-.resume-card{
-    min-height:250px;
-    background:#182131;
     border-radius:24px;
-    padding:30px;
-    border:1px solid rgba(255,255,255,.05);
-    box-shadow:0 20px 40px rgba(0,0,0,.20);
+    padding:32px;
+    transition:.35s;
 }
 
-.mission-card h3,
-.resume-card h3{
+/*========== MISSION ==========*/
 
-color:#fff;
-margin-bottom:20px;
+.mission-card{
+    background:#1b2435;
+    border:1px solid rgba(255,176,32,.25);
+}
 
+.mission-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(255,176,32,.18);
+}
+
+.mission-card h3{
+    text-align:center;
+    margin-bottom:20px;
+    color:#fff;
 }
 
 .mission-card ul{
-
-list-style:none;
-
+    list-style:none;
 }
 
 .mission-card li{
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,.06);
+    color:#d1d5db;
+    transition:.3s;
+}
 
-margin:14px 0;
-color:#d8dde7;
+.mission-card li:last-child{
+    border-bottom:none;
+}
 
+.mission-card:hover li{
+    transform:translateX(6px);
+}
+
+/*========== RESUME ==========*/
+
+.resume-card{
+    background:#1b2435;
+    border:1px solid rgba(79,125,255,.25);
+    text-align:center;
+}
+
+.resume-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(79,125,255,.18);
+}
+
+.resume-card h3{
+    color:#fff;
 }
 
 .resume-card h1{
-    font-size:78px;
-    margin:15px 0;
-    line-height:1;
+    font-size:76px;
+    margin:18px 0;
+    color:#22d3a6;
 }
+
 .resume-card p{
-
-color:#fff;
-font-weight:600;
-
+    color:#fff;
+    font-weight:600;
 }
 
 .resume-card small{
-
-color:#97a2b4;
-
+    color:#9ca3af;
 }
 
+/*========== STREAK ==========*/
+
 .streak-card-new{
-    background:linear-gradient(135deg,#22d3a6,#1fb57d);
-    border-radius:22px;
-    padding:38px 30px;
+    background:linear-gradient(135deg,#22d3a6,#16a56d);
     text-align:center;
-    width:100%;
-    min-height:210px;
+}
 
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-
-    box-shadow:0 15px 40px rgba(0,0,0,.25);
+.streak-card-new:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 25px 55px rgba(34,211,166,.35);
 }
 
 .streak-card-new h1{
-    font-size:72px;
+    font-size:82px;
     color:#fff;
-    margin-bottom:8px;
 }
 
 .streak-card-new h4{
+    font-size:34px;
     color:#fff;
-    font-size:30px;
-    margin-bottom:10px;
+    margin:8px 0;
 }
 
 .streak-card-new p{
-    color:#eafcf7;
-    font-size:17px;
-}
-.streak-card h1{
-
-font-size:70px;
-color:#fff;
-
+    color:#ecfffb;
 }
 
-.streak-card h4{
-
-color:#fff;
-margin:8px 0;
-
-}
-
-.streak-card p{
-
-color:#eefef8;
-
-}
-
-/*======================*/
-
-.dashboard-panel:hover,
-.mission-card:hover,
-.resume-card:hover{
-
-transform:translateY(-6px);
-transition:.35s;
-
-}
-
-/*======================*/
+/*========== RESPONSIVE ==========*/
 
 @media(max-width:992px){
 
 .command-wrapper{
-
-grid-template-columns:1fr;
-
-}
-
-.command-heading h2{
-
-    color:#fff;
-    font-size:58px;
-    font-weight:800;
-    line-height:1.1;
-    letter-spacing:-1px;
-    margin:18px 0;
-    max-width:900px;
-    margin-left:auto;
-    margin-right:auto;
-
-}
-
-.command-heading p{
-
-    color:#9aa5b5;
-    max-width:760px;
-    margin:auto;
-    line-height:1.9;
-    font-size:19px;
-
+    grid-template-columns:1fr;
 }
 
 .mini-stats{
-
-grid-template-columns:1fr;
-
+    grid-template-columns:1fr;
 }
 
 }
@@ -1369,9 +1265,18 @@ CARD HOVER EFFECT
 .mission-card,
 .resume-card,
 .streak-card-new,
+
 .mini-card{
-    transition: all .35s ease;
-    cursor:pointer;
+background:#212b3d;
+border:1px solid rgba(255,255,255,.05);
+transition:.35s;
+cursor:pointer;
+}
+
+.mini-card:hover{
+transform:translateY(-8px);
+border-color:#22d3a6;
+box-shadow:0 15px 35px rgba(34,211,166,.18);
 }
 
 .dashboard-panel:hover{

@@ -1648,3 +1648,232 @@ grid-template-columns:1fr;
 }
 
 }
+
+/*==================================
+      WHY RECRUITERS CHOOSE ME
+==================================*/
+
+.recruiter-section{
+    width:1200px;
+    max-width:90%;
+    margin:140px auto;
+}
+
+.recruiter-heading{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.recruiter-tag{
+    display:inline-block;
+    padding:8px 22px;
+    border-radius:30px;
+    background:rgba(34,211,166,.08);
+    border:1px solid rgba(34,211,166,.25);
+    color:#22d3a6;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:2px;
+    margin-bottom:18px;
+}
+
+.recruiter-heading h2{
+    font-family:'Poppins',sans-serif;
+    font-size:56px;
+    font-weight:700;
+    color:#fff;
+    margin-bottom:18px;
+}
+
+.recruiter-heading p{
+    max-width:760px;
+    margin:auto;
+    color:#9CA3AF;
+    font-size:18px;
+    line-height:1.8;
+}
+
+/*===========================*/
+
+.recruiter-grid{
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:28px;
+
+}
+
+/*===========================*/
+
+.recruiter-card{
+
+    position:relative;
+    overflow:hidden;
+
+    background:#182131;
+
+    border:1px solid rgba(255,255,255,.05);
+
+    border-radius:22px;
+
+    padding:40px;
+
+    transition:.4s ease;
+
+    cursor:pointer;
+
+}
+
+/* big number */
+
+.card-number{
+
+    position:absolute;
+
+    top:18px;
+    right:25px;
+
+    font-size:80px;
+
+    font-weight:800;
+
+    color:rgba(255,255,255,.04);
+
+    font-family:'Poppins',sans-serif;
+
+    transition:.4s;
+
+}
+
+/* left line */
+
+.recruiter-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:4px;
+    height:100%;
+
+    background:#22d3a6;
+
+    transform:scaleY(0);
+
+    transition:.4s;
+
+}
+
+/* arrow */
+
+.recruiter-card::after{
+
+    content:"→";
+
+    position:absolute;
+
+    right:28px;
+    bottom:28px;
+
+    color:#22d3a6;
+
+    font-size:24px;
+
+    opacity:0;
+
+    transform:translateX(-15px);
+
+    transition:.35s;
+
+}
+
+/* title */
+
+.recruiter-card h3{
+
+    font-size:28px;
+
+    margin-bottom:18px;
+
+    font-family:'Poppins',sans-serif;
+
+    color:#fff;
+
+    transition:.35s;
+
+}
+
+/* paragraph */
+
+.recruiter-card p{
+
+    color:#9CA3AF;
+
+    line-height:1.9;
+
+    font-size:16px;
+
+}
+
+/* hover */
+
+.recruiter-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:#22d3a6;
+
+    box-shadow:0 20px 45px rgba(34,211,166,.18);
+
+    background:#1d293d;
+
+}
+
+.recruiter-card:hover::before{
+
+    transform:scaleY(1);
+
+}
+
+.recruiter-card:hover::after{
+
+    opacity:1;
+
+    transform:translateX(0);
+
+}
+
+.recruiter-card:hover .card-number{
+
+    color:rgba(34,211,166,.12);
+
+    transform:scale(1.08);
+
+}
+
+.recruiter-card:hover h3{
+
+    color:#22d3a6;
+
+}
+
+/*===========================*/
+
+@media(max-width:900px){
+
+.recruiter-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.recruiter-heading h2{
+
+font-size:42px;
+
+}
+
+}

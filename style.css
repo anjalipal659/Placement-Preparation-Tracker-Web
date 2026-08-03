@@ -1878,3 +1878,300 @@ font-size:42px;
 }
 
 }
+
+/*==================================
+        HOW IT WORKS
+==================================*/
+
+.workflow-section{
+    width:1200px;
+    max-width:90%;
+    margin:150px auto;
+}
+
+.workflow-heading{
+    text-align:center;
+    margin-bottom:90px;
+}
+
+.workflow-tag{
+    display:inline-block;
+    padding:10px 24px;
+    border-radius:40px;
+    background:rgba(34,211,166,.08);
+    border:1px solid rgba(34,211,166,.18);
+    color:#22d3a6;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:2px;
+    margin-bottom:18px;
+}
+
+.workflow-heading h2{
+    font-size:54px;
+    color:#fff;
+    margin-bottom:18px;
+    line-height:1.2;
+}
+
+.workflow-heading p{
+    max-width:720px;
+    margin:auto;
+    color:#98a3b8;
+    line-height:1.9;
+    font-size:18px;
+}
+
+/*=======================*/
+
+.workflow-timeline{
+    position:relative;
+}
+
+.workflow-timeline::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:0;
+    transform:translateX(-50%);
+    width:3px;
+    height:100%;
+    background:linear-gradient(to bottom,#22d3a6,#18b7df,#22d3a6);
+}
+
+/*=======================*/
+
+.workflow-item{
+    width:50%;
+    position:relative;
+    margin-bottom:40px;
+}
+
+.workflow-item.left{
+    left:0;
+    padding-right:25px;
+}
+
+.workflow-item.right{
+    left:50%;
+    padding-left:25px;
+}
+
+/*=======================*/
+
+.workflow-card{
+
+    width:95%;
+
+    background:#182131;
+
+    border-radius:24px;
+
+    padding:38px;
+
+    min-height:230px;
+
+    border:1px solid rgba(255,255,255,.05);
+
+    position:relative;
+
+    overflow:hidden;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    transition:.45s;
+
+}
+
+.workflow-item.right .workflow-card{
+    margin-left:auto;
+}
+
+/* decorative circle */
+
+.workflow-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:190px;
+    height:190px;
+
+    border-radius:50%;
+
+    background:rgba(34,211,166,.08);
+
+    right:-95px;
+    top:-95px;
+
+    transition:.45s;
+
+}
+
+.workflow-card:hover::before{
+    transform:scale(1.2);
+}
+
+/* left glow line */
+
+.workflow-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:5px;
+    height:100%;
+
+    background:#22d3a6;
+
+    transform:scaleY(0);
+
+    transition:.45s;
+
+}
+
+.workflow-card:hover::after{
+    transform:scaleY(1);
+}
+
+/*=======================*/
+
+.step-no{
+
+    color:#22d3a6;
+
+    font-size:14px;
+
+    letter-spacing:2px;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+
+}
+
+.workflow-card h3{
+
+    color:#fff;
+
+    font-size:32px;
+
+    margin-bottom:18px;
+
+    line-height:1.25;
+
+}
+
+.workflow-card p{
+
+    color:#98a3b8;
+
+    line-height:1.9;
+
+    font-size:17px;
+
+}
+
+/*=======================*/
+
+.workflow-card:hover{
+
+    transform:translateY(-12px);
+
+    background:#1d2738;
+
+    border-color:rgba(34,211,166,.22);
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,.45),
+    0 0 28px rgba(34,211,166,.16);
+
+}
+
+.workflow-card:hover h3{
+    color:#22d3a6;
+}
+
+.workflow-card:hover p{
+    color:#c7d2de;
+}
+
+/*=======================*/
+
+.workflow-item::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:28px;
+    height:28px;
+
+    background:#22d3a6;
+
+    border-radius:50%;
+
+    border:6px solid #111827;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    z-index:5;
+
+    box-shadow:
+    0 0 18px rgba(34,211,166,.9),
+    0 0 45px rgba(34,211,166,.35);
+
+}
+
+.workflow-item.left::after{
+    right:-14px;
+}
+
+.workflow-item.right::after{
+    left:-14px;
+}
+
+/*=======================*/
+
+@media(max-width:992px){
+
+.workflow-heading h2{
+    font-size:40px;
+}
+
+.workflow-timeline::before{
+    left:18px;
+}
+
+.workflow-item{
+    width:100%;
+    left:0!important;
+    padding-left:65px;
+    padding-right:0;
+    margin-bottom:35px;
+}
+
+.workflow-item.left::after,
+.workflow-item.right::after{
+    left:4px;
+}
+
+.workflow-card{
+    width:100%;
+    min-height:auto;
+}
+
+.workflow-item.right .workflow-card{
+    margin-left:0;
+}
+
+}

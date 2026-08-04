@@ -1099,13 +1099,13 @@ RESPONSIVE
 .hero-scroll {
     display: none;
 }
-```
+
 
 }
 
 @media (max-width: 520px) {
 
-```
+
 .hero {
     padding: 55px 20px 70px;
 }
@@ -3391,4 +3391,169 @@ font-size:40px;
         transform: translateY(26px);
         opacity: 0;
     }
+}
+
+/* =========================================
+   PREMIUM STREAK BADGE
+========================================= */
+
+.nav-streak {
+    height: 46px;
+    min-width: 128px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 12px;
+
+    margin-right: 14px;
+
+    background: rgba(20, 32, 50, 0.92);
+
+    border: 1px solid rgba(39, 213, 172, 0.24);
+
+    border-radius: 12px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.035),
+        0 6px 20px rgba(0,0,0,0.16);
+
+    transition: all 0.25s ease;
+}
+
+
+/* Fire icon */
+
+.streak-icon {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-right: 8px;
+
+    background: rgba(39, 213, 172, 0.08);
+
+    border: 1px solid rgba(39, 213, 172, 0.15);
+
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    line-height: 1;
+}
+
+
+/* Main streak information */
+
+.streak-info {
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+}
+
+
+/* Number */
+
+.streak-info strong {
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 800;
+}
+
+
+/* Streak text */
+
+.streak-info span {
+    color: #8d99ab;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* Divider */
+
+.streak-divider {
+    width: 1px;
+    height: 25px;
+
+    margin: 0 10px;
+
+    background: rgba(255,255,255,0.08);
+}
+
+
+/* Best */
+
+.best-streak {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 1px;
+}
+
+
+.best-streak small {
+    color: #68758a;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+}
+
+
+.best-streak strong {
+    color: #20d6a7;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+
+/* Hover */
+
+.nav-streak:hover {
+    transform: translateY(-1px);
+
+    border-color: rgba(39, 213, 172, 0.45);
+
+    box-shadow:
+        0 8px 24px rgba(0,0,0,0.22),
+        0 0 18px rgba(39,213,172,0.07);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .nav-streak {
+        min-width: auto;
+
+        padding: 0 9px;
+
+        margin-right: 8px;
+    }
+
+    .streak-divider,
+    .best-streak {
+        display: none;
+    }
+
 }

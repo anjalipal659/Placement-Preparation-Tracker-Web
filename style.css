@@ -3557,3 +3557,560 @@ font-size:40px;
     }
 
 }
+
+/* =========================================
+        ACTIVITY ANALYTICS
+========================================= */
+
+.activity-analytics {
+    width: 1200px;
+    max-width: 90%;
+
+    margin: 140px auto 120px;
+
+    position: relative;
+}
+
+
+/* =========================================
+        HEADING
+========================================= */
+
+.activity-heading {
+    text-align: center;
+
+    margin-bottom: 55px;
+}
+
+.activity-tag {
+    display: inline-block;
+
+    color: #22d3a6;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+
+    margin-bottom: 16px;
+}
+
+.activity-heading h2 {
+    color: #ffffff;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 48px;
+
+    line-height: 1.2;
+
+    margin-bottom: 16px;
+}
+
+.activity-heading p {
+    max-width: 680px;
+
+    margin: auto;
+
+    color: #929daf;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+        ACTIVITY SUMMARY
+========================================= */
+
+.activity-summary {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 28px;
+}
+
+
+.activity-stat {
+    min-height: 105px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24, 33, 49, 0.96),
+            rgba(18, 27, 42, 0.96)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.18);
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+
+.activity-stat:hover {
+    transform: translateY(-5px);
+
+    border-color:
+        rgba(34, 211, 166, 0.28);
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.25),
+        0 0 25px rgba(34, 211, 166, 0.05);
+}
+
+
+/* =========================================
+        STAT ICON
+========================================= */
+
+.activity-stat-icon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background:
+        rgba(34, 211, 166, 0.08);
+
+    border:
+        1px solid rgba(34, 211, 166, 0.13);
+
+    font-size: 18px;
+}
+
+
+/* =========================================
+        STAT TEXT
+========================================= */
+
+.activity-stat div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+
+.activity-stat strong {
+    color: #ffffff;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 25px;
+
+    line-height: 1;
+
+    font-weight: 700;
+}
+
+
+.activity-stat small {
+    color: #7f8a9d;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: .3px;
+}
+
+
+/* =========================================
+        ACTIVITY CARD
+========================================= */
+
+.activity-card {
+    padding: 34px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24, 33, 49, 0.98),
+            rgba(18, 27, 42, 0.98)
+        );
+
+    border:
+        1px solid rgba(255, 255, 255, 0.07);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.24);
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+        CARD HEADER
+========================================= */
+
+.activity-card-top {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 35px;
+}
+
+
+.activity-card-top h3 {
+    color: #ffffff;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 23px;
+
+    margin-bottom: 6px;
+}
+
+
+.activity-card-top p {
+    color: #7f8a9d;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+        YEAR SELECTOR
+========================================= */
+
+.activity-year {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 9px 13px;
+
+    border-radius: 9px;
+
+    background: #111b2b;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.07);
+
+    color: #dce3ec;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+.year-arrow {
+    color: #22d3a6;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+        HEATMAP
+========================================= */
+
+.heatmap-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    padding-bottom: 8px;
+}
+
+
+/* Month labels */
+
+.month-labels {
+    display: grid;
+
+    grid-template-columns:
+        repeat(12, 1fr);
+
+    margin-left: 42px;
+
+    margin-bottom: 12px;
+
+    min-width: 720px;
+}
+
+
+.month-labels span {
+    color: #68758a;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+        HEATMAP AREA
+========================================= */
+
+.heatmap-area {
+    display: flex;
+
+    gap: 10px;
+
+    min-width: 720px;
+}
+
+
+/* Weekday labels */
+
+.weekday-labels {
+    width: 32px;
+
+    display: grid;
+
+    grid-template-rows:
+        repeat(3, 1fr);
+
+    align-items: center;
+
+    padding: 4px 0;
+}
+
+
+.weekday-labels span {
+    color: #68758a;
+
+    font-size: 9px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+        GRID
+========================================= */
+
+.heatmap-grid {
+    display: grid;
+
+    grid-auto-flow: column;
+
+    grid-template-rows:
+        repeat(7, 14px);
+
+    grid-auto-columns: 14px;
+
+    gap: 5px;
+
+    flex: 1;
+}
+
+
+/* =========================================
+        ACTIVITY CELLS
+========================================= */
+
+.activity-cell {
+    width: 14px;
+    height: 14px;
+
+    border-radius: 3px;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.025);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+
+.activity-cell:hover {
+    transform: scale(1.35);
+
+    box-shadow:
+        0 0 12px rgba(34, 211, 166, 0.4);
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+/* =========================================
+        ACTIVITY LEVELS
+========================================= */
+
+.activity-cell.level-0,
+.activity-legend .level-0 {
+    background: #1b2637;
+}
+
+
+.activity-cell.level-1,
+.activity-legend .level-1 {
+    background: #16483f;
+}
+
+
+.activity-cell.level-2,
+.activity-legend .level-2 {
+    background: #16705b;
+}
+
+
+.activity-cell.level-3,
+.activity-legend .level-3 {
+    background: #1ca47d;
+}
+
+
+.activity-cell.level-4,
+.activity-legend .level-4 {
+    background: #27d5ac;
+}
+
+
+/* =========================================
+        LEGEND
+========================================= */
+
+.activity-legend {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 6px;
+
+    margin-top: 22px;
+
+    color: #68758a;
+
+    font-size: 10px;
+
+    font-weight: 600;
+}
+
+
+.activity-legend i {
+    width: 12px;
+    height: 12px;
+
+    display: block;
+
+    border-radius: 3px;
+}
+
+
+/* =========================================
+        RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .activity-summary {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .activity-heading h2 {
+        font-size: 42px;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .activity-analytics {
+        max-width: 92%;
+
+        margin-top: 100px;
+    }
+
+
+    .activity-heading {
+        margin-bottom: 40px;
+    }
+
+
+    .activity-heading h2 {
+        font-size: 34px;
+    }
+
+
+    .activity-heading p {
+        font-size: 14px;
+    }
+
+
+    .activity-summary {
+        grid-template-columns: 1fr;
+    }
+
+
+    .activity-stat {
+        min-height: 85px;
+
+        padding: 18px;
+    }
+
+
+    .activity-card {
+        padding: 22px 18px;
+
+        border-radius: 20px;
+    }
+
+
+    .activity-card-top {
+        align-items: flex-start;
+    }
+
+
+    .activity-card-top h3 {
+        font-size: 19px;
+    }
+
+
+    .activity-card-top p {
+        font-size: 11px;
+    }
+
+
+    .activity-year {
+        padding: 7px 10px;
+    }
+
+}

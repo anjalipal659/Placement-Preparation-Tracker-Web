@@ -1056,67 +1056,107 @@
 
 <section class="activity-analytics" id="analytics">
 
+    <!-- Section Heading -->
     <div class="activity-heading">
 
-        <span class="activity-tag">ACTIVITY ANALYTICS</span>
+        <span class="activity-tag">
+            ACTIVITY ANALYTICS
+        </span>
 
-        <h2>Your Preparation Activity</h2>
+        <h2>
+            Your Preparation Activity
+        </h2>
 
         <p>
-            Track your consistency throughout the year and
-            see how regularly you are preparing for placements.
+            Track your consistency throughout the year
+            and see how regularly you are preparing
+            for placements.
         </p>
 
     </div>
 
 
-    <!-- ACTIVITY SUMMARY -->
+    <!-- =====================================
+            ACTIVITY SUMMARY
+    ====================================== -->
 
     <div class="activity-summary">
 
+        <!-- Current Streak -->
         <div class="activity-stat">
 
-            <span class="activity-stat-icon">🔥</span>
+            <div class="activity-stat-icon">
+                🔥
+            </div>
 
             <div>
-                <strong>27</strong>
-                <small>Current Streak</small>
+                <strong id="currentStreak">
+                    27
+                </strong>
+
+                <small>
+                    Current Streak
+                </small>
             </div>
 
         </div>
 
 
+        <!-- Best Streak -->
         <div class="activity-stat">
 
-            <span class="activity-stat-icon">🏆</span>
+            <div class="activity-stat-icon">
+                🏆
+            </div>
 
             <div>
-                <strong>42</strong>
-                <small>Best Streak</small>
+                <strong id="bestStreak">
+                    42
+                </strong>
+
+                <small>
+                    Best Streak
+                </small>
             </div>
 
         </div>
 
 
+        <!-- Active Days -->
         <div class="activity-stat">
 
-            <span class="activity-stat-icon">📅</span>
+            <div class="activity-stat-icon">
+                📅
+            </div>
 
             <div>
-                <strong>186</strong>
-                <small>Active Days</small>
+                <strong id="activeDays">
+                    186
+                </strong>
+
+                <small>
+                    Active Days
+                </small>
             </div>
 
         </div>
 
 
+        <!-- Total Activities -->
         <div class="activity-stat">
 
-            <span class="activity-stat-icon">✓</span>
+            <div class="activity-stat-icon">
+                ✓
+            </div>
 
             <div>
-                <strong>842</strong>
-                <small>Total Activities</small>
+                <strong id="totalActivities">
+                    842
+                </strong>
+
+                <small>
+                    Total Activities
+                </small>
             </div>
 
         </div>
@@ -1124,143 +1164,138 @@
     </div>
 
 
-    <!-- ACTIVITY CALENDAR -->
+<!-- =========================================================
+     ACTIVITY OVERVIEW
+========================================================= -->
 
-    <div class="activity-card">
+<section class="activity-section" id="activity">
 
-        <div class="activity-card-top">
+    <div class="activity-header">
+        <div>
+            <h2>Activity Overview</h2>
+            <p>
+                Daily preparation activity throughout
+                <span id="activityYearText">2026</span>
+            </p>
+        </div>
+
+        <!-- YEAR SELECTOR -->
+        <div class="year-selector-wrapper">
+            <select id="yearSelector" class="year-selector">
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+            </select>
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         STATS
+    ====================================================== -->
+
+    <div class="activity-stats">
+
+        <div class="activity-stat-card">
+            <div class="stat-icon">🔥</div>
 
             <div>
+                <strong id="currentStreak">0</strong>
+                <span>Current Streak</span>
+            </div>
+        </div>
 
-                <h3>Activity Overview</h3>
 
-                <p>Daily preparation activity throughout 2026</p>
+        <div class="activity-stat-card">
+            <div class="stat-icon">🏆</div>
 
+            <div>
+                <strong id="bestStreak">0</strong>
+                <span>Best Streak</span>
+            </div>
+        </div>
+
+
+        <div class="activity-stat-card">
+            <div class="stat-icon">🗓️</div>
+
+            <div>
+                <strong id="activeDays">0</strong>
+                <span>Active Days</span>
+            </div>
+        </div>
+
+
+        <div class="activity-stat-card">
+            <div class="stat-icon">✓</div>
+
+            <div>
+                <strong id="totalActivities">0</strong>
+                <span>Total Activities</span>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         GITHUB STYLE HEATMAP
+    ====================================================== -->
+
+    <div class="heatmap-card">
+
+        <div class="heatmap-top">
+
+            <div class="weekday-labels">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
             </div>
 
 
-            <div class="activity-year">
+            <div class="heatmap-content">
 
-                <span>2026</span>
+                <!-- MONTH NAMES -->
+                <div
+                    class="month-labels"
+                    id="monthLabels">
+                </div>
 
-                <span class="year-arrow">⌄</span>
+
+                <!-- DAYS -->
+                <div
+                    class="heatmap-grid"
+                    id="heatmapGrid">
+                </div>
 
             </div>
 
         </div>
 
 
-        <div class="heatmap-wrapper">
+        <!-- LEGEND -->
 
-            <div class="month-labels">
+        <div class="heatmap-legend">
 
-                <span>Jan</span>
-                <span>Feb</span>
-                <span>Mar</span>
-                <span>Apr</span>
-                <span>May</span>
-                <span>Jun</span>
-                <span>Jul</span>
-                <span>Aug</span>
-                <span>Sep</span>
-                <span>Oct</span>
-                <span>Nov</span>
-                <span>Dec</span>
+            <span>Less</span>
 
-            </div>
+            <span class="legend-cell level-0"></span>
+            <span class="legend-cell level-1"></span>
+            <span class="legend-cell level-2"></span>
+            <span class="legend-cell level-3"></span>
+            <span class="legend-cell level-4"></span>
 
-
-            <div class="heatmap-area">
-
-                <div class="weekday-labels">
-
-                    <span>Mon</span>
-                    <span>Wed</span>
-                    <span>Fri</span>
-
-                </div>
-
-
-                <div class="heatmap-grid">
-
-                    <!-- Week 1 -->
-                    <div class="activity-cell level-0"></div>
-                    <div class="activity-cell level-1"></div>
-                    <div class="activity-cell level-2"></div>
-                    <div class="activity-cell level-3"></div>
-                    <div class="activity-cell level-4"></div>
-                    <div class="activity-cell level-2"></div>
-                    <div class="activity-cell level-1"></div>
-
-                    <!-- Week 2 -->
-                    <div class="activity-cell level-1"></div>
-                    <div class="activity-cell level-3"></div>
-                    <div class="activity-cell level-4"></div>
-                    <div class="activity-cell level-2"></div>
-                    <div class="activity-cell level-0"></div>
-                    <div class="activity-cell level-3"></div>
-                    <div class="activity-cell level-2"></div>
-
-                    <!-- Week 3 -->
-                    <div class="activity-cell level-2"></div>
-                    <div class="activity-cell level-4"></div>
-                    <div class="activity-cell level-3"></div>
-                    <div class="activity-cell level-1"></div>
-                    <div class="activity-cell level-2"></div>
-                    <div class="activity-cell level-4"></div>
-                    <div class="activity-cell level-3"></div>
-
-                    <!-- Week 4 -->
-                    <div class="activity-cell level-0"></div>
-                    <div class="activity-cell level-2"></div>
-                    <div class="activity-cell level-1"></div>
-                    <div class="activity-cell level-4"></div>
-                    <div class="activity-cell level-3"></div>
-                    <div class="activity-cell level-2"></div>
-                    <div class="activity-cell level-4"></div>
-
-                    <!-- Week 5 -->
-                    <div class="activity-cell level-3"></div>
-                    <div class="activity-cell level-1"></div>
-                    <div class="activity-cell level-2"></div>
-                    <div class="activity-cell level-4"></div>
-                    <div class="activity-cell level-0"></div>
-                    <div class="activity-cell level-3"></div>
-                    <div class="activity-cell level-2"></div>
-
-                    <!-- Week 6 -->
-                    <div class="activity-cell level-2"></div>
-                    <div class="activity-cell level-3"></div>
-                    <div class="activity-cell level-4"></div>
-                    <div class="activity-cell level-1"></div>
-                    <div class="activity-cell level-3"></div>
-                    <div class="activity-cell level-2"></div>
-                    <div class="activity-cell level-4"></div>
-
-                </div>
-
-            </div>
-
-
-            <div class="activity-legend">
-
-                <span>Less</span>
-
-                <i class="level-0"></i>
-                <i class="level-1"></i>
-                <i class="level-2"></i>
-                <i class="level-3"></i>
-                <i class="level-4"></i>
-
-                <span>More</span>
-
-            </div>
+            <span>More</span>
 
         </div>
 
     </div>
 
 </section>
+    
 
 <script src="script.js"></script>
 

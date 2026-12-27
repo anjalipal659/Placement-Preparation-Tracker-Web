@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Tracker</title>
+<link rel="stylesheet" href="style.css"><style>
+main{max-width:960px;margin:auto;padding:24px}form,.card{background:var(--bg-card);border-radius:var(--radius-md);padding:16px;margin:16px 0}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+input,select,textarea,button{background:var(--bg-mini);color:var(--text-primary);border:1px solid var(--border-light);border-radius:8px;padding:10px;font:inherit}
+.card p{color:var(--text-muted);margin:6px 0;overflow-wrap:anywhere}#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}progress{width:100%;accent-color:var(--green)}[hidden]{display:none!important}#tabs a{color:var(--green);display:inline-block;padding:8px}#nav{position:static;display:flex;flex-wrap:wrap;gap:8px}input,select,textarea{max-width:100%;min-width:0}</style></head><body><main>
+<a href="index.html" style="color:var(--green)">← Home</a><h1>My Tracker</h1>
+<p id="tabs"><a href="#">Dashboard</a> <a href="#study">Study</a> <a href="#coding">Coding</a> <a href="#company">Companies</a> <a href="#task">Planner</a> <a href="#interview">Interviews</a> <a href="#goal">Goals</a> </p>
+<nav id="nav"><button data-r="all">All Time</button> <button data-r="week">Weekly Progress</button> <button data-r="month">Monthly Progress</button> <button data-r="year">Yearly Progress</button> <button id="export">Export Report</button></nav>
+<div id="stats"></div>
+<p style="color:var(--text-muted)">Goal: category = study, coding or company; status = total, daily, weekly or monthly; number = target. Task: status = done when finished. Coding: status = difficulty.</p>
+<form id="f">
+<select name="type"><option>study</option><option>coding</option><option>company</option><option>task</option><option>interview</option><option>goal</option></select>
+<input name="date" type="date" required aria-label="Date">
+<input name="title" placeholder="Topic / problem / company / task" required maxlength="200">
+<input name="category" placeholder="Subject / platform / role / round" maxlength="100">
+<input name="status" list="opts" placeholder="Status / difficulty / priority" maxlength="50">
+<input name="amount" type="number" min="0" step="0.25" placeholder="Hours / count / target">
+<input name="language" placeholder="Language (coding)"><input name="url" type="url" placeholder="Problem URL (coding)"><input name="link" type="url" placeholder="Job link (company)"><label>Interview date (company)<input name="interviewDate" type="date"></label><select name="companyId" aria-label="Company (interview)"></select>
+<input name="topic" placeholder="Topic (coding)"><input name="salary" placeholder="Package (company)"><input name="role" placeholder="Role (interview)"><textarea name="questions" placeholder="Questions asked" maxlength="2000"></textarea>
+<textarea name="notes" placeholder="Notes" maxlength="2000"></textarea>
+<button class="primary-btn">Save</button><button type="reset">Clear</button></form>
+<select id="fs" aria-label="Status filter"></select><label>From <input id="from" type="date"></label><label>To <input id="to" type="date"></label><datalist id="opts"></datalist>
+<select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title A–Z</option></select>
+<input id="q" placeholder="Search records" aria-label="Search"><p id="msg" role="status">Loading…</p><div id="list"></div></main>
+<script src="config.js"></script><script src="stats.js"></script><script>
+const f=document.getElementById('f'),$=id=>document.getElementById(id);let rows=[],editId=null;
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+async function api(path='',opt){const r=await authFetch(API_URL+path,opt);if(!r.ok)throw Error('Request failed ('+r.status+')');return r.status===204?null:r.json()}
+async function load(){try{rows=await api();$('msg').textContent='';render()}catch(e){$('msg').textContent='Cannot load records: '+e.message}}
+let range='all',only='';
+const since=()=>{const d=new Date();if(range==='week')d.setDate(d.getDate()-(d.getDay()+6)%7);else if(range==='month')d.setDate(1);else if(range==='year')d.setMonth(0,1);else return '';return d.toLocaleDateString('en-CA')};
+function render(){
+ const today=new Date().toLocaleDateString('en-CA'),from=since(),inRange=rows.filter(r=>!from||(r.date>=from&&r.date<=today));
+ const s=computeStats(inRange,today),goals=computeStats(rows,today).goals,of=t=>rows.filter(r=>r.type===t);
+ const list=o=>Object.entries(o).map(([k,v])=>k+': '+v).join(', ')||'none';
+ const card=(name,type,lines)=>{const c=el('div','');c.className='card';const h=el('button',name);h.onclick=()=>{location.hash=type};c.append(h,...lines.map(x=>el('p',x)));
+  goals.filter(g=>!g.invalid&&g.kind===type).forEach(g=>{const p=el('progress','');p.max=100;p.value=g.percent;c.append(el('p',`${g.title}: ${g.done} / ${g.target} (${g.percent}%)`),p)});return c};
+ $('stats').replaceChildren(
+  card('STUDY','study',[`Study Records : ${s.studyRecords}`,`Study Hours : ${s.hours}`]),
+  card('CODING','coding',[`Questions Solved : ${s.coding}`,list(s.difficulty)]),
+  card('COMPANIES','company',[`Applied : ${s.companies}`,`Selected : ${s.selected}`,`Pending : ${s.awaiting}`,`Success Rate : ${s.success}%`]),
+  card('DAILY PLANNER','task',[`Total Plans : ${s.plans}`,`Done : ${s.done} · Overdue : ${s.overdue}`]),
+  card('INTERVIEW NOTES','interview',[`Notes : ${s.notes}`]),
+  card('ANALYTICS','',[`Study Days : ${s.studyDays}`,`Most Studied : ${s.mostStudied}`,`Best Day : ${s.bestDay}`,`Study Streak : ${s.streak} Days`]),
+  card('SUMMARY','',[`Study Hours : ${s.hours}`,`Coding Questions : ${s.coding}`,`Companies : ${s.companies}`,`Plans : ${s.plans}`,`Interview Notes : ${s.notes}`]));
+ $('stats').hidden=!!only;
+ for(const [title,data] of [['Coding by difficulty',s.difficulty],['Applications by status',s.applications]]){const c=el('div','');c.className='card';c.append(el('strong',title),...Object.entries(data).map(([k,v])=>{const p=el('progress','');p.max=Math.max(...Object.values(data));p.value=v;const d=el('p',k+': '+v);d.append(p);return d}));$('stats').append(c)}
+ const tips=el('div','');tips.className='card';tips.append(el('strong','Recommendations (rule-based)'),...computeStats.advise(rows,today).map(x=>el('p',x)));$('stats').append(tips);
+ const months=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return d.toLocaleDateString('en-CA').slice(0,7)});
+ for(const [title,type] of [['Study hours by month','study'],['Coding solved by month','coding']]){const v=months.map(m=>rows.filter(r=>r.type===type&&r.date.startsWith(m)).reduce((n,r)=>n+(r.amount??(type==='coding'?1:0)),0)),c=el('div','');c.className='card';c.append(el('strong',title),...months.map((m,i)=>{const p=el('progress','');p.max=Math.max(1,...v);p.value=v[i];const d=el('p',m+': '+v[i]);d.append(p);return d}));$('stats').append(c)}
+ const recent=el('div','');recent.className='card';recent.append(el('strong','Recent activity'),...[...rows].sort((a,b)=>(b.createdAt||b.date).localeCompare(a.createdAt||a.date)).slice(0,5).map(r=>el('p',`${r.date} · ${r.type} · ${r.title}`)));$('stats').append(recent);
+ const link=f.elements.companyId,keep=link.value;link.replaceChildren(new Option('Linked company',''),...of('company').map(c=>new Option(c.title+' '+(c.category||''),c.id)));link.value=keep;
+ const wk=el('div','');wk.className='card';wk.append(el('strong','Study hours, last 7 days'));for(let i=6;i>=0;i--){const t=new Date();t.setDate(t.getDate()-i);const k=t.toLocaleDateString('en-CA'),h=of('study').filter(r=>r.date===k).reduce((n,r)=>n+(r.amount||0),0),p=el('progress',''),d=el('p',k+': '+h);p.max=12;p.value=h;d.append(p);wk.append(d)}$('stats').append(wk);
+ const current=$('fs').value;$('fs').replaceChildren(new Option('All statuses',''),...[...new Set(rows.filter(r=>!only||r.type===only).map(r=>r.status).filter(Boolean))].map(x=>new Option(x,x)));$('fs').value=current;
+ const q=$('q').value.toLowerCase(),found=inRange.filter(r=>(!only||r.type===only)&&(!$('fs').value||r.status===$('fs').value)&&(!$('from').value||r.date>=$('from').value)&&(!$('to').value||r.date<=$('to').value)&&Object.values(r).join(' ').toLowerCase().includes(q));
+ found.sort((a,b)=>$('sort').value==='title'?a.title.localeCompare(b.title):($('sort').value==='old'?1:-1)*a.date.localeCompare(b.date));
+ $('list').replaceChildren(...found.map(r=>{const d=el('div','');d.className='card';
+  const edit=el('button','Edit'),del=el('button','Delete');
+  edit.onclick=()=>{editId=r.id;f.elements.type.value=r.type;show();for(const k of ['type','date','title','category','status','amount','notes','language','url','link','interviewDate','companyId','topic','salary','role','questions'])f.elements[k].value=r[k]??'';f.elements.companyId.value=r.companyId??'';f.scrollIntoView()};
+  del.onclick=async()=>{if(!confirm('Delete this record?'))return;try{await api('/'+r.id,{method:'DELETE'});await load()}catch(e){$('msg').textContent=e.message}};
+  const g=r.type==='goal'&&goals.find(x=>x.id===r.id);
+  d.append(el('strong',r.title),...(g&&!g.invalid?[el('p',`${g.done}/${g.target} (${g.percent}%), ${g.remaining} left`)]:[]),el('p',[r.type,r.date,r.category,r.status,r.amount].filter(x=>x!=null&&x!=='').join(' · ')),el('p',r.notes||''),edit,del);return d}));
+ if(!found.length)$('list').append(el('p','No records yet.'))}
+f.onsubmit=async e=>{e.preventDefault();const b=Object.fromEntries(new FormData(f));b.amount=b.amount===''?null:Number(b.amount);
+ try{await api(editId?'/'+editId:'',{method:editId?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});f.reset();await load();$('msg').textContent='Saved.'}catch(x){$('msg').textContent=x.message}};
+f.onreset=()=>{editId=null;setTimeout(()=>{if(only)f.elements.type.value=only;show()})};$('q').oninput=render;for(const i of ['fs','from','to','sort'])$(i).onchange=render;
+const fields={study:'category status amount',coding:'category status amount language url topic',company:'category status link interviewDate salary',task:'category status',interview:'category status companyId role questions',goal:'category status amount'};
+const titles={study:'Topic',coding:'Problem name',company:'Company name',task:'Task',interview:'Company',goal:'Goal name'};
+const options={study:['planned','in progress','done'],interview:['to prepare','prepared'],coding:['easy','medium','hard'],company:['Applied','Assessment','Interview','Shortlisted','Selected','Rejected','On Hold'],task:['pending','done'],goal:['total','daily','weekly','monthly']};
+function show(){const type=f.elements.type.value;f.elements.title.placeholder=titles[type];f.elements.category.placeholder={study:'Subject',coding:'Platform',company:'Role',task:'Priority (high, medium, low)',interview:'Round (Technical, HR)',goal:'study, coding, company, task or interview'}[type];for(const n of ['category','status','amount','language','url','link','interviewDate','companyId','topic','salary','role','questions']){const i=f.elements[n],on=fields[type].includes(n);(i.closest('label')||i).hidden=!on;i.disabled=!on}$('opts').replaceChildren(...(options[type]||[]).map(x=>new Option(x)))}
+function route(){only=location.hash.slice(1);if(!fields[only])only='';f.reset();$('fs').value='';f.elements.type.hidden=!!only;if(only)f.elements.type.value=only;show();render()}
+f.elements.type.onchange=show;window.onhashchange=route;document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{range=b.dataset.r;only='';render()});
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[...$('stats').children].map(c=>[...c.querySelectorAll('button,p')].map(x=>x.textContent).join('\n')).join('\n\n')]));a.download='placement-report.txt';a.click();URL.revokeObjectURL(a.href)};route();load();
+</script></body></html>

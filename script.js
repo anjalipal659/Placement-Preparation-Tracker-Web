@@ -280,7 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (
             normalizeDate(date).getFullYear() === 2026
         ) {
-            return generateDemoActivity(date);
+            return 0;
         }
 
 
@@ -669,6 +669,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.generatePlacementHeatmap =
         generateHeatmap;
+
+
+    // Replace browser-stored values with counts of saved records
+    (sessionStorage.getItem("auth") ? window.authFetch(window.API_URL) : Promise.reject("not signed in"))
+        .then(r => r.ok ? r.json() : Promise.reject(r.status))
+        .then(rows => {
+            Object.keys(savedActivities).forEach(k => delete savedActivities[k]);
+            rows.filter(r => r.type !== "goal").forEach(r => {
+                savedActivities[r.date] = (savedActivities[r.date] || 0) + 1;
+            });
+            yearSelector.dispatchEvent(new Event("change"));
+        })
+        .catch(e => console.error("Activity API unavailable:", e));
 
 });
 
